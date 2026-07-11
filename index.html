@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Habeneros Family</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #070708;
+            --card-bg: #111114;
+            --accent-crimson: #990000;
+            --accent-gold: #c5a059;
+            --text-main: #e5e5e7;
+            --text-muted: #8a8a93;
+            --border-color: rgba(197, 160, 89, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-crimson);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-gold);
+        }
+
+        /* Scroll Animation Utility Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Hero Section */
+        header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(7, 7, 8, 0.2), var(--bg-color)), 
+                        radial-gradient(circle at center, rgba(153, 0, 0, 0.15) 0%, transparent 70%);
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #ffffff;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(0, 0, 0, 0.8), 0 0 10px rgba(153, 0, 0, 0.5);
+            margin-bottom: 10px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .hero-content p {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            letter-spacing: 6px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            animation: fadeIn 3s ease-out;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .scroll-down::after {
+            content: '↓';
+            display: block;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-down:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Section Global Settings */
+        section {
+            padding: 100px 5% ;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 60px;
+            position: relative;
+            color: #ffffff;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-crimson);
+            margin: 15px auto 0 auto;
+            box-shadow: 0 0 8px var(--accent-crimson);
+        }
+
+        /* History Section */
+        .history-container {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #0d0d10 100%);
+            border: 1px solid var(--border-color);
+            padding: 60px;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .history-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-crimson);
+            box-shadow: 0 0 15px var(--accent-crimson);
+        }
+
+        .history-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-main);
+            font-weight: 300;
+            text-align: justify;
+        }
+
+        .history-text p {
+            margin-bottom: 25px;
+        }
+
+        .history-quote {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: var(--accent-gold);
+            text-align: center;
+            margin-top: 40px;
+            letter-spacing: 1px;
+        }
+
+        /* Family Members Section */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .member-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(153, 0, 0, 0.4);
+            box-shadow: 0 15px 40px rgba(153, 0, 0, 0.15);
+        }
+
+        .member-img-container {
+            width: 100%;
+            height: 450px;
+            background-color: #0b0b0d;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Elegant Placeholder Styles if image is missing */
+        .member-img-container::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(7, 7, 8, 0.95));
+            z-index: 2;
+        }
+
+        .member-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(110%);
+            transition: all 0.6s ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .member-card:hover .member-img-container img {
+            filter: grayscale(30%) contrast(105%);
+            transform: scale(1.03);
+        }
+
+        /* Visual fallback text when images are absent */
+        .img-placeholder-text {
+            font-family: 'Cinzel', serif;
+            color: rgba(255, 255, 255, 0.05);
+            font-size: 2.5rem;
+            position: absolute;
+            z-index: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            pointer-events: none;
+        }
+
+        .member-info {
+            padding: 30px;
+            position: relative;
+            z-index: 3;
+            background-color: var(--card-bg);
+        }
+
+        .member-role {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            color: var(--accent-crimson);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .member-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .member-desc {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* Group Photo Section */
+        .group-section {
+            background: linear-gradient(to bottom, var(--bg-color), #0b0b0d, var(--bg-color));
+        }
+
+        .group-container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        }
+
+        .group-img-box {
+            width: 100%;
+            height: 550px;
+            background-color: #050506;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .group-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) brightness(80%) contrast(120%);
+            transition: all 0.8s ease;
+        }
+
+        .group-container:hover .group-img-box img {
+            filter: grayscale(40%) brightness(90%) contrast(110%);
+        }
+
+        .group-footer {
+            text-align: center;
+            padding: 25px 0 10px 0;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(197, 160, 89, 0.1);
+            background-color: #040405;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: #ffffff;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .footer-motto {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--accent-crimson);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: #55555c;
+            letter-spacing: 1px;
+        }
+
+        /* Keyframes Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+            40% { transform: translate(-50%, -10px); }
+            60% { transform: translate(-50%, -5px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-content p { font-size: 1.1rem; }
+            .section-title { font-size: 2rem; }
+            .history-container { padding: 30px 20px; }
+            .member-img-container { height: 380px; }
+            .group-img-box { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero / Fejléc -->
+    <header>
+        <div class="hero-content">
+            <h1>The Habeneros Family</h1>
+            <p>Tisztelet • Becsület • Vérvonal</p>
+        </div>
+        <a href="#history" class="scroll-down">Ismerd meg a történetet</a>
+    </header>
+
+    <!-- Történet Szekció -->
+    <section id="history">
+        <h2 class="section-title reveal">A Család Története</h2>
+        <div class="history-container reveal">
+            <div class="history-text">
+                <p>A Habeneros család neve az idők során egyet jelentett a megtörhetetlen hatalommal, a sötét eleganciával és a megalkuvást nem ismerő fegyelemmel. Az árnyékokból felemelkedve, Habanero Ruben vasmarokkal és tiszta stratégiai zsenialitással kovácsolta össze a szindikátust, amely mára egy modern, láthatatlan birodalommá fejlődött. Nem csupán egy név vagyunk a hierarchiában: mi vagyunk a törvény az éjszakában.</p>
+                <p>A család ereje a feltétlen lojalitásban és az Omertà szent hagyományában rejlik. Minden döntést a diszkréció és a hosszú távú dominancia vezérel. Az évek múlásával a birodalom modernizálódott, de az alapértékek változatlanok maradtak: a család védelme mindenek felett áll, és aki a köreinkbe lép, az életre szóló szövetséget köt.</p>
+                <p>A jövő alapjait a vérvonal legújabb generációja, Habanero Máté és Habanero Hanász biztosítják. Az ő feladatuk, hogy a klasszikus, kíméletlen maffia-hagyományokat átültessék a XXI. század digitális és gazdasági elitjébe, garantálva, hogy a Habeneros név még évszázadokig dominálja a világot.</p>
+            </div>
+            <div class="history-quote">"A tiszteletet nem kérik. A tiszteletet kivívják."</div>
+        </div>
+    </section>
+
+    <!-- Tagok Szekció -->
+    <section id="members">
+        <h2 class="section-title reveal">A Család Tagjai</h2>
+        <div class="members-grid">
+            
+            <!-- Ruben Card -->
+            <div class="member-card reveal-left">
+                <div class="member-img-container">
+                    <span class="img-placeholder-text">Ruben</span>
+                    <img src="ruben.png" alt="Habanero Ruben">
+                </div>
+                <div class="member-info">
+                    <div class="member-role">Don / Keresztapa</div>
+                    <h3 class="member-name">Habanero Ruben</h3>
+                    <p class="member-desc">A család feje, az abszolút autoritás. Minden stratégiai lépés, minden nagy horderejű döntés az ő asztalán dől el. Tekintélyt parancsoló jelenléte és hideg logikája tette a családot sérthetetlenné.</p>
+                </div>
+            </div>
+
+            <!-- Máté Card -->
+            <div class="member-card reveal">
+                <div class="member-img-container">
+                    <span class="img-placeholder-text">Máté</span>
+                    <img src="mate.png" alt="Habanero Máté">
+                </div>
+                <div class="member-info">
+                    <div class="member-role">Az Örökös / Stratéga</div>
+                    <h3 class="member-name">Habanero Máté</h3>
+                    <p class="member-desc">Ruben elsőszülött gyermeke. A modern kor fegyvereivel vívja a Család háborúit: a gazdasági struktúrák, a legújabb technológiák és a globális hálózatok irányítója. A jövő Keresztapja.</p>
+                </div>
+            </div>
+
+            <!-- Hanász Card -->
+            <div class="member-card reveal-right">
+                <div class="member-img-container">
+                    <span class="img-placeholder-text">Hanász</span>
+                    <img src="hanasz.png" alt="Habanero Hanász">
+                </div>
+                <div class="member-info">
+                    <div class="member-role">A Végrehajtó / Védelmező</div>
+                    <h3 class="member-name">Habanero Hanász</h3>
+                    <p class="member-desc">A Család belső rendjének és biztonságának őrzője. Rendíthetetlen hűsége és megalkuvást nem ismerő fellépése garantálja, hogy a Család érdekei és törvényei minden körülmények között érvényesüljenek.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Csoportkép Szekció -->
+    <section class="group-section">
+        <h2 class="section-title reveal">A Dinasztia</h2>
+        <div class="group-container reveal">
+            <div class="group-img-box">
+                <span class="img-placeholder-text">Családi Portré</span>
+                <img src="csalad.png" alt="The Habeneros Family Csoportkép">
+            </div>
+            <div class="group-footer">
+                A vér köteléke elszakíthatatlan
+            </div>
+        </div>
+    </section>
+
+    <!-- Lábléc -->
+    <footer>
+        <div class="footer-logo">The Habeneros Family</div>
+        <div class="footer-motto">Omertà • Honor • Potentia</div>
+        <div class="copyright">&copy; 2026 The Habeneros Family. Minden jog fenntartva.</div>
+    </footer>
+
+    <!-- Gördítési Animációk JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                reveals.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 120; // Trigger distance from viewport bottom
+
+                    if (elementTop < windowHeight - elementVisible) {
+                        element.classList.add('active');
+                    }
+                });
+            };
+
+            // Initial check on load
+            revealOnScroll();
+
+            // Check on scroll
+            window.addEventListener('scroll', revealOnScroll);
+        });
+    </script>
+</body>
+</html>
